@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-primary: #3B82F6;
+  --color-primary-dark: #1E3A5F;
+  --color-brand-bg: #F0F4F8;
+  --color-card-white: #FFFFFF;
+  --color-sidebar-white: #FFFFFF;
+  --color-text-dark: #1A202C;
+  --color-text-medium: #718096;
+  --color-text-light: #A0AEC0;
+  --color-border-light: #E2E8F0;
+  --color-success: #48BB78;
+  --color-error: #FC8181;
+  --color-hero-dark: #0F1923;
+  --font-sans: 'Inter', 'Roboto', 'Outfit', sans-serif;
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-text-medium);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Utilities based on Figma instructions */
+@layer components {
+  .btn-primary {
+    @apply bg-primary hover:bg-blue-700 text-white font-semibold rounded-full px-8 py-3 transition-colors;
+  }
+  .btn-secondary {
+    @apply bg-white border border-border-light text-gray-700 rounded-full px-6 py-3 transition-colors hover:bg-gray-50;
+  }
+  .btn-danger {
+    @apply text-error;
+  }
+  .input-field {
+    @apply bg-gray-100 rounded-xl px-4 py-3 border border-transparent focus:border-blue-500 focus:bg-white outline-none w-full transition-colors;
+  }
+  .card {
+    @apply bg-card-white rounded-2xl shadow-sm border border-gray-100 p-4 md:p-6;
+  }
+}
+
+/* Timeline Custom Styles */
+.timeline-dot {
+  @apply w-4 h-4 rounded-full bg-primary border-4 border-white shadow-sm z-10;
+}
+.timeline-line {
+  @apply absolute left-[7px] top-4 bottom-0 w-0.5 bg-gray-200;
+}
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+}
